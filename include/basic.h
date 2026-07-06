@@ -1,4 +1,3 @@
-#include <SDL2/SDL.h>
 #include <cstdlib>
 #include <time.h>
 #ifdef __EMSCRIPTEN__
@@ -11,4 +10,12 @@ struct Color
     int g;
     int b;
     int a;
+};
+
+struct Rect
+{
+    int x;
+    int y;
+    int w;
+    int h;
 };

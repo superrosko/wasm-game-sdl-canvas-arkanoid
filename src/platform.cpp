@@ -45,16 +45,29 @@ int getPlatformVerifiedPoint(int sizeField, int sizePlatform, int point)
     return point;
 }
 
-SDL_Rect getPlatformRect()
+Rect getPlatformRect()
 {
     return gPlatform.rect;
 }
 
-void renderPlatform(SDL_Renderer *renderer)
+extern "C" int getPlatformX()
 {
-    SDL_SetRenderDrawColor(renderer, gPlatform.color.r, gPlatform.color.g, gPlatform.color.b, gPlatform.color.a);
-    SDL_RenderFillRect(renderer, &gPlatform.rect);
-    SDL_RenderPresent(renderer);
+    return gPlatform.rect.x;
+}
+
+extern "C" int getPlatformY()
+{
+    return gPlatform.rect.y;
+}
+
+extern "C" int getPlatformWidth()
+{
+    return gPlatform.rect.w;
+}
+
+extern "C" int getPlatformHeight()
+{
+    return gPlatform.rect.h;
 }
 
 Platform *initPlatform()

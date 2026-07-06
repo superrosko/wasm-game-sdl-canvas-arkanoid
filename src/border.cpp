@@ -16,19 +16,34 @@ bool getBorderStatus(int number)
     return gBorders.border[number].status;
 }
 
-SDL_Rect getBorderRect(int number)
+Rect getBorderRect(int number)
 {
     return gBorders.border[number].rect;
 }
 
-void renderBorders(SDL_Renderer *renderer)
+extern "C" int isBorderActive(int number)
 {
-    for (int i = 0; i < 4; i++)
-    {
-        SDL_SetRenderDrawColor(renderer, gBorders.color.r, gBorders.color.g, gBorders.color.b, gBorders.color.a);
-        SDL_RenderFillRect(renderer, &(gBorders.border[i].rect));
-        SDL_RenderPresent(renderer);
-    }
+    return getBorderStatus(number) ? 1 : 0;
+}
+
+extern "C" int getBorderX(int number)
+{
+    return gBorders.border[number].rect.x;
+}
+
+extern "C" int getBorderY(int number)
+{
+    return gBorders.border[number].rect.y;
+}
+
+extern "C" int getBorderWidth(int number)
+{
+    return gBorders.border[number].rect.w;
+}
+
+extern "C" int getBorderHeight(int number)
+{
+    return gBorders.border[number].rect.h;
 }
 
 Borders *initBorders()

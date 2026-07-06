@@ -1,7 +1,5 @@
 struct Context
 {
-    SDL_Window *window;
-    SDL_Renderer *renderer;
     int countLives;
     int countScore;
     int gameActive;
@@ -20,19 +18,18 @@ extern "C"
     EMSCRIPTEN_KEEPALIVE
     void gameStop();
 
+    EMSCRIPTEN_KEEPALIVE
+    void gameTick();
+
     int getLivesCount();
 
     int getScoreCount();
 }
 
 int valueInRange(int value, int min, int max);
-int objectsOverlap(SDL_Rect *A, SDL_Rect *B);
-bool checkObjectMoving(SDL_Rect *A, SDL_Rect *B);
+int objectsOverlap(Rect *A, Rect *B);
+bool checkObjectMoving(Rect *A, Rect *B);
 void moveBall();
-void mainloop(void *arg);
-SDL_Renderer *getGContextRender();
-void runLoop();
-void renderWindow();
 int decLivesCount();
 void setLivesCount(int lives);
 int incScoreCount();

@@ -38,17 +38,74 @@
     </div>
     <script src="game_arkanoid.wasm.js"></script>
     <script>
-        wasmGameArkanoid({
-            canvas: document.getElementById('canvas')
-        }).then(function (Module) {
+        wasmGameArkanoid().then(function (Module) {
 
             var game = document.getElementById('game_arkanoid');
             var canvas = document.getElementById('canvas');
+            var ctx = canvas.getContext('2d');
             var score = game.querySelector('.score');
             var lives = game.querySelector('.lives');
             var stop = game.querySelector('.stop');
             var start = game.querySelector('.start');
             var restart = game.querySelector('.restart');
+            var brickCount = Module._getBricksCount();
+
+            canvas.width = Module._getFieldWidth();
+            canvas.height = Module._getFieldHeight();
+
+            function drawRect(color, x, y, width, height) {
+                ctx.fillStyle = color;
+                ctx.fillRect(x, y, width, height);
+            }
+
+            function render() {
+                Module._gameTick();
+
+                score.textContent = Module._getScoreCount();
+                lives.textContent = Module._getLivesCount();
+
+                drawRect('rgba(1, 41, 95, 1)', 0, 0, canvas.width, canvas.height);
+
+                drawRect(
+                    'rgba(253, 21, 27, 1)',
+                    Module._getBallX(),
+                    Module._getBallY(),
+                    Module._getBallWidth(),
+                    Module._getBallHeight()
+                );
+
+                drawRect(
+                    'rgba(150, 150, 150, 1)',
+                    Module._getPlatformX(),
+                    Module._getPlatformY(),
+                    Module._getPlatformWidth(),
+                    Module._getPlatformHeight()
+                );
+
+                ctx.fillStyle = 'rgba(255, 179, 15, 1)';
+                for (var i = 0; i < brickCount; i++) {
+                    if (Module._isBrickActive(i)) {
+                        ctx.fillRect(
+                            Module._getBrickX(i),
+                            Module._getBrickY(i),
+                            Module._getBrickWidth(i),
+                            Module._getBrickHeight(i)
+                        );
+                    }
+                }
+
+                ctx.fillStyle = 'rgba(181, 112, 61, 1)';
+                for (var j = 0; j < 4; j++) {
+                    ctx.fillRect(
+                        Module._getBorderX(j),
+                        Module._getBorderY(j),
+                        Module._getBorderWidth(j),
+                        Module._getBorderHeight(j)
+                    );
+                }
+
+                requestAnimationFrame(render);
+            }
 
             stop.addEventListener("click", function (evt) {
                 Module._gameStop();
@@ -62,16 +119,19 @@
 
             canvas.addEventListener("mousemove", function (evt) {
                 var rect = this.getBoundingClientRect();
-                var x = evt.clientX - rect.left;
-                var y = evt.clientY - rect.top;
+                var x = (evt.clientX - rect.left) * canvas.width / rect.width;
+                var y = (evt.clientY - rect.top) * canvas.height / rect.height;
                 Module._setPlatformPosition(x, y, false, true);
             }, false);
             canvas.addEventListener("touchmove", function (evt) {
+                evt.preventDefault();
                 var rect = this.getBoundingClientRect();
-                var x = evt.touches[0].clientX - rect.left;
-                var y = evt.touches[0].clientY - rect.top;
+                var x = (evt.touches[0].clientX - rect.left) * canvas.width / rect.width;
+                var y = (evt.touches[0].clientY - rect.top) * canvas.height / rect.height;
                 Module._setPlatformPosition(x, y, false, true);
             }, false);
+
+            render();
         })
     </script>
 </body>

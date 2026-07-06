@@ -21,6 +21,24 @@ Install the latest version with
 $ npm i wasm-game-sdl-canvas-arkanoid
 ```
 
+## Versions
+
+The `1.x` releases use SDL2 compiled through Emscripten.
+
+The `2.x` releases keep the game logic in WebAssembly and render directly with the browser Canvas API. This removes the SDL2 runtime from the browser bundle.
+
+Install the SDL2 version with:
+
+```console
+$ npm i wasm-game-sdl-canvas-arkanoid@1
+```
+
+Install the Canvas renderer version with:
+
+```console
+$ npm i wasm-game-sdl-canvas-arkanoid@2
+```
+
 ## Build with Docker
 
 Install Docker Desktop, then build the WebAssembly bundle with:

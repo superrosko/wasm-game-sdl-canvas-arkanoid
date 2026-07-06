@@ -1,7 +1,7 @@
 struct Brick
 {
     bool status;
-    SDL_Rect rect;
+    Rect rect;
 };
 
 struct Bricks
@@ -30,8 +30,8 @@ extern "C"
     void setBricksColor(Color color);
 }
 
-extern int getFieldWidth();
-extern int getFieldHeight();
+extern "C" int getFieldWidth();
+extern "C" int getFieldHeight();
 
 void setBricksSize();
 void setBrickStatus(int number, bool status);
@@ -39,6 +39,11 @@ bool getBrickStatus(int number);
 int getActiveBricks();
 int incActiveBricks();
 int decActiveBricks();
-SDL_Rect getBrickRect(int number);
-void renderBricks(SDL_Renderer *renderer);
+Rect getBrickRect(int number);
+extern "C" int getBricksCount();
+extern "C" int isBrickActive(int number);
+extern "C" int getBrickX(int number);
+extern "C" int getBrickY(int number);
+extern "C" int getBrickWidth(int number);
+extern "C" int getBrickHeight(int number);
 Bricks *initBricks();

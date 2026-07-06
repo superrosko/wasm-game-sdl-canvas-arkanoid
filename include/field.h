@@ -16,7 +16,6 @@ extern "C"
     void setFieldColor(Color color);
 }
 
-int getFieldWidth();
-int getFieldHeight();
-void renderField(SDL_Renderer *renderer);
+extern "C" int getFieldWidth();
+extern "C" int getFieldHeight();
 Field *initField();

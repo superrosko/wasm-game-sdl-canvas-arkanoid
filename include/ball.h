@@ -2,7 +2,7 @@ struct Ball
 {
     int velocityX;
     int velocityY;
-    SDL_Rect rect;
+    Rect rect;
     Color color;
 };
 
@@ -27,15 +27,18 @@ extern "C"
     void setBallVelocity(int velocityX, int velocityY);
 }
 
-extern int getFieldWidth();
-extern int getFieldHeight();
+extern "C" int getFieldWidth();
+extern "C" int getFieldHeight();
 
 int getBallVerifiedPoint(int sizeField, int sizeBall, int point);
 int getBallVelocityX();
 int revBallVelocityX();
 int getBallVelocityY();
 int revBallVelocityY();
-void setBallRect(SDL_Rect rect);
-SDL_Rect getBallRect();
-void renderBall(SDL_Renderer *renderer);
+void setBallRect(Rect rect);
+Rect getBallRect();
+extern "C" int getBallX();
+extern "C" int getBallY();
+extern "C" int getBallWidth();
+extern "C" int getBallHeight();
 Ball *initBall();

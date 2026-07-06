@@ -1,7 +1,7 @@
 struct Border
 {
     bool status;
-    SDL_Rect rect;
+    Rect rect;
 };
 
 struct Borders
@@ -18,10 +18,14 @@ extern "C"
     void setBorderColor(Color color);
 }
 
-extern int getFieldWidth();
-extern int getFieldHeight();
+extern "C" int getFieldWidth();
+extern "C" int getFieldHeight();
 
 bool getBorderStatus(int number);
-SDL_Rect getBorderRect(int number);
-void renderBorders(SDL_Renderer *renderer);
+Rect getBorderRect(int number);
+extern "C" int isBorderActive(int number);
+extern "C" int getBorderX(int number);
+extern "C" int getBorderY(int number);
+extern "C" int getBorderWidth(int number);
+extern "C" int getBorderHeight(int number);
 Borders *initBorders();

@@ -8,20 +8,12 @@
 
 Context gContext;
 
-EM_JS(void, jsSetLivesCount, (int lives), {
-    document.querySelector('#game_arkanoid .lives').textContent = lives;
-});
-
-EM_JS(void, jsSetScoreCount, (int score), {
-    document.querySelector('#game_arkanoid .score').textContent = score;
-});
-
 int valueInRange(int value, int min, int max)
 {
     return (value >= min) && (value <= max);
 }
 
-int objectsOverlap(SDL_Rect *A, SDL_Rect *B)
+int objectsOverlap(Rect *A, Rect *B)
 {
     int xOverlap =
         valueInRange(A->x, B->x, B->x + B->w) || valueInRange(B->x, A->x, A->x + A->w);
@@ -30,9 +22,9 @@ int objectsOverlap(SDL_Rect *A, SDL_Rect *B)
     return xOverlap && yOverlap;
 }
 
-bool checkObjectMoving(SDL_Rect *A, SDL_Rect *B)
+bool checkObjectMoving(Rect *A, Rect *B)
 {
-    SDL_Rect rBall = {};
+    Rect rBall = {};
     if (objectsOverlap(A, B))
     {
         rBall = getBallRect();
@@ -58,16 +50,16 @@ bool checkObjectMoving(SDL_Rect *A, SDL_Rect *B)
 
 void moveBall()
 {
-    SDL_Rect rBall = getBallRect();
+    Rect rBall = getBallRect();
     rBall.x += getBallVelocityX();
     rBall.y += getBallVelocityY();
 
-    SDL_Rect wo = getPlatformRect();
+    Rect wo = getPlatformRect();
     checkObjectMoving(&rBall, &wo);
 
     for (int i = 0; i < 4; i++)
     {
-        SDL_Rect wo = getBorderRect(i);
+        Rect wo = getBorderRect(i);
         if (checkObjectMoving(&rBall, &wo) && getBorderStatus(i))
         {
             decLivesCount();
@@ -77,7 +69,7 @@ void moveBall()
     int count = BRICKS_LINE_COUNT * BRICKS_ROWS;
     for (int i = 0; i < count; i++)
     {
-        SDL_Rect wo = getBrickRect(i);
+        Rect wo = getBrickRect(i);
         if (getBrickStatus(i))
         {
             if (checkObjectMoving(&rBall, &wo))
@@ -91,41 +83,6 @@ void moveBall()
     }
 
     setBallRect(rBall);
-}
-
-void mainloop(void *arg)
-{
-    SDL_Renderer *render = getGContextRender();
-    renderField(render);
-    renderBricks(render);
-    renderBall(render);
-    renderPlatform(render);
-    renderBorders(render);
-    if (getGameActive() && getActiveBricks() && getLivesCount())
-    {
-        moveBall();
-    }
-}
-
-SDL_Renderer *getGContextRender()
-{
-    return gContext.renderer;
-}
-
-void runLoop()
-{
-    const int simulate_infinite_loop = 1;
-    const int fps = -1;
-    emscripten_set_main_loop_arg(mainloop, &gContext, fps, simulate_infinite_loop);
-}
-
-void renderWindow()
-{
-    SDL_Window *window;
-    SDL_Renderer *renderer;
-    SDL_CreateWindowAndRenderer(getFieldWidth(), getFieldHeight(), 0, &window, &renderer);
-    gContext.renderer = renderer;
-    gContext.window = window;
 }
 
 extern "C"
@@ -152,6 +109,15 @@ extern "C"
         setGameActive(false);
     }
 
+    EMSCRIPTEN_KEEPALIVE
+    void gameTick()
+    {
+        if (getGameActive() && getActiveBricks() && getLivesCount())
+        {
+            moveBall();
+        }
+    }
+
     int getLivesCount()
     {
         return gContext.countLives;
@@ -173,7 +139,6 @@ int decLivesCount()
 void setLivesCount(int lives)
 {
     gContext.countLives = lives;
-    jsSetLivesCount(lives);
 }
 
 int incScoreCount()
@@ -186,7 +151,6 @@ int incScoreCount()
 void setScoreCount(int score)
 {
     gContext.countScore = score;
-    jsSetScoreCount(score);
 }
 
 bool getGameActive()
@@ -201,18 +165,10 @@ void setGameActive(bool status)
 
 int main()
 {
-    SDL_Init(SDL_INIT_VIDEO);
-
     initField();
     initPlatform();
     gameRestart();
     initBorders();
-    renderWindow();
-    runLoop();
-
-    SDL_DestroyRenderer(gContext.renderer);
-    SDL_DestroyWindow(gContext.window);
-    SDL_Quit();
 
     return EXIT_SUCCESS;
 }

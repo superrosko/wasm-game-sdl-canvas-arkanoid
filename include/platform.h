@@ -1,6 +1,6 @@
 struct Platform
 {
-    SDL_Rect rect;
+    Rect rect;
     Color color;
 };
 
@@ -19,10 +19,13 @@ extern "C"
     void setPlatformColor(Color color);
 }
 
-extern int getFieldWidth();
-extern int getFieldHeight();
+extern "C" int getFieldWidth();
+extern "C" int getFieldHeight();
 
 int getPlatformVerifiedPoint(int sizeField, int sizePlatform, int point);
-SDL_Rect getPlatformRect();
-void renderPlatform(SDL_Renderer *renderer);
+Rect getPlatformRect();
+extern "C" int getPlatformX();
+extern "C" int getPlatformY();
+extern "C" int getPlatformWidth();
+extern "C" int getPlatformHeight();
 Platform *initPlatform();

@@ -70,21 +70,34 @@ int revBallVelocityY()
     return gBall.velocityY *= -1;
 }
 
-void setBallRect(SDL_Rect rect)
+void setBallRect(Rect rect)
 {
     gBall.rect = rect;
 }
 
-SDL_Rect getBallRect()
+Rect getBallRect()
 {
     return gBall.rect;
 }
 
-void renderBall(SDL_Renderer *renderer)
+extern "C" int getBallX()
 {
-    SDL_SetRenderDrawColor(renderer, gBall.color.r, gBall.color.g, gBall.color.b, gBall.color.a);
-    SDL_RenderFillRect(renderer, &gBall.rect);
-    SDL_RenderPresent(renderer);
+    return gBall.rect.x;
+}
+
+extern "C" int getBallY()
+{
+    return gBall.rect.y;
+}
+
+extern "C" int getBallWidth()
+{
+    return gBall.rect.w;
+}
+
+extern "C" int getBallHeight()
+{
+    return gBall.rect.h;
 }
 
 Ball *initBall()

@@ -50,22 +50,39 @@ int decActiveBricks()
     return gBricks.countActiveBricks;
 }
 
-SDL_Rect getBrickRect(int number)
+Rect getBrickRect(int number)
 {
     return gBricks.brick[number].rect;
 }
 
-void renderBricks(SDL_Renderer *renderer)
+extern "C" int getBricksCount()
 {
-    for (int i = 0; i < gBricks.countAllBricks; i++)
-    {
-        if (getBrickStatus(i))
-        {
-            SDL_SetRenderDrawColor(renderer, gBricks.color.r, gBricks.color.g, gBricks.color.b, gBricks.color.a);
-            SDL_RenderFillRect(renderer, &(gBricks.brick[i].rect));
-            SDL_RenderPresent(renderer);
-        }
-    }
+    return gBricks.countAllBricks;
+}
+
+extern "C" int isBrickActive(int number)
+{
+    return getBrickStatus(number) ? 1 : 0;
+}
+
+extern "C" int getBrickX(int number)
+{
+    return gBricks.brick[number].rect.x;
+}
+
+extern "C" int getBrickY(int number)
+{
+    return gBricks.brick[number].rect.y;
+}
+
+extern "C" int getBrickWidth(int number)
+{
+    return gBricks.brick[number].rect.w;
+}
+
+extern "C" int getBrickHeight(int number)
+{
+    return gBricks.brick[number].rect.h;
 }
 
 Bricks *initBricks()
@@ -85,7 +102,7 @@ Bricks *initBricks()
     {
         for (int j = 0; j < BRICKS_LINE_COUNT; j++)
         {
-            SDL_Rect r;
+            Rect r;
             r.x = BRICKS_PADDING + (BRICKS_SPACE + gBricks.width) * j;
             r.y = BRICKS_PADDING + (BRICKS_SPACE + gBricks.height) * i;
             r.w = gBricks.width;

@@ -17,20 +17,14 @@ extern "C"
     }
 }
 
-int getFieldWidth()
+extern "C" int getFieldWidth()
 {
     return gField.width;
 }
 
-int getFieldHeight()
+extern "C" int getFieldHeight()
 {
     return gField.height;
-}
-
-void renderField(SDL_Renderer *renderer)
-{
-    SDL_SetRenderDrawColor(renderer, gField.color.r, gField.color.g, gField.color.b, gField.color.a);
-    SDL_RenderClear(renderer);
 }
 
 Field *initField()
