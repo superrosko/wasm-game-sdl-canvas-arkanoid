@@ -11,13 +11,11 @@ const Color PLATFORM_COLOR = {150, 150, 150, 255};
 
 extern "C"
 {
-    EMSCRIPTEN_KEEPALIVE
     void setPlatformSize(int width, int height);
 
     EMSCRIPTEN_KEEPALIVE
     void setPlatformPosition(int x, int y, bool fixX, bool fixY);
 
-    EMSCRIPTEN_KEEPALIVE
     void setPlatformColor(Color color);
 }
 

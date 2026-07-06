@@ -21,6 +21,30 @@ Install the latest version with
 $ npm i wasm-game-sdl-canvas-arkanoid
 ```
 
+## Build with Docker
+
+Install Docker Desktop, then build the WebAssembly bundle with:
+
+```console
+$ docker compose run --rm --build builder
+```
+
+The command writes build output to `distr/` and copies `game_arkanoid.wasm.*` to `public/`.
+
+Serve the demo over HTTP with:
+
+```console
+$ docker compose up web
+```
+
+Then open `http://localhost:8080`.
+
+You can also build the reusable builder image explicitly:
+
+```console
+$ npm run docker:image
+```
+
 ## Credits
 
 -   [Dmitriy Bespalov][link-author]

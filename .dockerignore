@@ -1,0 +1,9 @@
+.git
+.idea
+.vscode
+build
+logs
+*.log
+node_modules
+npm-debug.log*
+public/*.wasm.*

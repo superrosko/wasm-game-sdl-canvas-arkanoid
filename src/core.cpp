@@ -8,6 +8,14 @@
 
 Context gContext;
 
+EM_JS(void, jsSetLivesCount, (int lives), {
+    document.querySelector('#game_arkanoid .lives').textContent = lives;
+});
+
+EM_JS(void, jsSetScoreCount, (int score), {
+    document.querySelector('#game_arkanoid .score').textContent = score;
+});
+
 int valueInRange(int value, int min, int max)
 {
     return (value >= min) && (value <= max);
@@ -144,13 +152,11 @@ extern "C"
         setGameActive(false);
     }
 
-    EMSCRIPTEN_KEEPALIVE
     int getLivesCount()
     {
         return gContext.countLives;
     }
 
-    EMSCRIPTEN_KEEPALIVE
     int getScoreCount()
     {
         return gContext.countScore;
@@ -167,9 +173,7 @@ int decLivesCount()
 void setLivesCount(int lives)
 {
     gContext.countLives = lives;
-    char buffer[50];
-    sprintf(buffer, "wasmGameArkanoidJsSetLives(%d);", lives);
-    emscripten_run_script(buffer);
+    jsSetLivesCount(lives);
 }
 
 int incScoreCount()
@@ -182,9 +186,7 @@ int incScoreCount()
 void setScoreCount(int score)
 {
     gContext.countScore = score;
-    char buffer[50];
-    sprintf(buffer, "wasmGameArkanoidJsSetScore(%d);", score);
-    emscripten_run_script(buffer);
+    jsSetScoreCount(score);
 }
 
 bool getGameActive()

@@ -5,14 +5,12 @@ Field gField;
 
 extern "C"
 {
-    EMSCRIPTEN_KEEPALIVE
     void setFieldSize(int width, int height)
     {
         gField.width = width;
         gField.height = height;
     }
 
-    EMSCRIPTEN_KEEPALIVE
     void setFieldColor(Color color)
     {
         gField.color = color;

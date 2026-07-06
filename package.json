@@ -4,6 +4,9 @@
   "description": "A simple implementation of using Emscripten to compile C ++ in WASM with canvas animation using the arkanoid example",
   "main": "distr/game_arkanoid.wasm.js",
   "scripts": {
+    "docker:image": "docker build -t wasm-game-sdl-canvas-arkanoid-builder .",
+    "docker:build": "docker compose run --rm --build builder",
+    "docker:serve": "docker compose up web",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {

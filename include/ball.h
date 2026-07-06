@@ -16,19 +16,14 @@ const Color BALL_COLOR = {253, 21, 27, 255};
 
 extern "C"
 {
-    EMSCRIPTEN_KEEPALIVE
     void setBallSize(int width, int height);
 
-    EMSCRIPTEN_KEEPALIVE
     void setBallPosition(int x, int y);
 
-    EMSCRIPTEN_KEEPALIVE
     void setBallColor(Color color);
 
-    EMSCRIPTEN_KEEPALIVE
     void setRndBallPosition();
 
-    EMSCRIPTEN_KEEPALIVE
     void setBallVelocity(int velocityX, int velocityY);
 }
 

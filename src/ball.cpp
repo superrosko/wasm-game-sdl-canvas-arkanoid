@@ -5,27 +5,23 @@ Ball gBall;
 
 extern "C"
 {
-    EMSCRIPTEN_KEEPALIVE
     void setBallSize(int width, int height)
     {
         gBall.rect.w = width;
         gBall.rect.h = height;
     }
 
-    EMSCRIPTEN_KEEPALIVE
     void setBallPosition(int x, int y)
     {
         gBall.rect.x = getBallVerifiedPoint(getFieldWidth(), gBall.rect.w, x);
         gBall.rect.y = getBallVerifiedPoint(getFieldHeight(), gBall.rect.h, y);
     }
 
-    EMSCRIPTEN_KEEPALIVE
     void setBallColor(Color color)
     {
         gBall.color = color;
     }
 
-    EMSCRIPTEN_KEEPALIVE
     void setRndBallPosition()
     {
         srand(time(NULL));
@@ -34,7 +30,6 @@ extern "C"
         setBallPosition(x, y);
     }
 
-    EMSCRIPTEN_KEEPALIVE
     void setBallVelocity(int velocityX, int velocityY)
     {
         gBall.velocityX = velocityX;

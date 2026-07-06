@@ -15,7 +15,6 @@ const Color BORDER_COLOR = {181, 112, 61, 255};
 
 extern "C"
 {
-    EMSCRIPTEN_KEEPALIVE
     void setBorderColor(Color color);
 }
 

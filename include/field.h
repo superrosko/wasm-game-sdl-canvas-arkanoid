@@ -11,10 +11,8 @@ const Color FIELD_COLOR = {1, 41, 95, 255};
 
 extern "C"
 {
-    EMSCRIPTEN_KEEPALIVE
     void setFieldSize(int width, int height);
 
-    EMSCRIPTEN_KEEPALIVE
     void setFieldColor(Color color);
 }
 

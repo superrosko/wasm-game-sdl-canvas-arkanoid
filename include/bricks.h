@@ -25,10 +25,8 @@ const Color BRICKS_COLOR = {255, 179, 15, 255};
 
 extern "C"
 {
-    EMSCRIPTEN_KEEPALIVE
     void setBricksCount(int rowCount, int lineCount);
 
-    EMSCRIPTEN_KEEPALIVE
     void setBricksColor(Color color);
 }
 

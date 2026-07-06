@@ -5,7 +5,6 @@ Borders gBorders;
 
 extern "C"
 {
-    EMSCRIPTEN_KEEPALIVE
     void setBorderColor(Color color)
     {
         gBorders.color = color;

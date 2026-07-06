@@ -5,14 +5,12 @@ Bricks gBricks;
 
 extern "C"
 {
-    EMSCRIPTEN_KEEPALIVE
     void setBricksCount(int rowCount, int lineCount)
     {
         gBricks.rowCount = rowCount;
         gBricks.lineCount = lineCount;
     }
 
-    EMSCRIPTEN_KEEPALIVE
     void setBricksColor(Color color)
     {
         gBricks.color = color;
@@ -72,6 +70,9 @@ void renderBricks(SDL_Renderer *renderer)
 
 Bricks *initBricks()
 {
+    delete[] gBricks.brick;
+    gBricks.brick = nullptr;
+
     gBricks.countAllBricks = BRICKS_LINE_COUNT * BRICKS_ROWS;
     gBricks.countActiveBricks = gBricks.countAllBricks;
 

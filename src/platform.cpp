@@ -5,7 +5,6 @@ Platform gPlatform;
 
 extern "C"
 {
-    EMSCRIPTEN_KEEPALIVE
     void setPlatformSize(int width, int height)
     {
         gPlatform.rect.w = width;
@@ -26,7 +25,6 @@ extern "C"
         }
     }
 
-    EMSCRIPTEN_KEEPALIVE
     void setPlatformColor(Color color)
     {
         gPlatform.color = color;

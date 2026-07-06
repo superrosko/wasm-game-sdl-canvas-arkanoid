@@ -20,10 +20,8 @@ extern "C"
     EMSCRIPTEN_KEEPALIVE
     void gameStop();
 
-    EMSCRIPTEN_KEEPALIVE
     int getLivesCount();
 
-    EMSCRIPTEN_KEEPALIVE
     int getScoreCount();
 }
 

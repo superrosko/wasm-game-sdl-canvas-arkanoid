@@ -38,10 +38,9 @@
     </div>
     <script src="game_arkanoid.wasm.js"></script>
     <script>
-        wasmGameArkanoid['canvas'] = (function () {
-            return document.getElementById('canvas');
-        })();
-        wasmGameArkanoid(wasmGameArkanoid).then(function (Module) {
+        wasmGameArkanoid({
+            canvas: document.getElementById('canvas')
+        }).then(function (Module) {
 
             var game = document.getElementById('game_arkanoid');
             var canvas = document.getElementById('canvas');
@@ -73,14 +72,7 @@
                 var y = evt.touches[0].clientY - rect.top;
                 Module._setPlatformPosition(x, y, false, true);
             }, false);
-
         })
-        function wasmGameArkanoidJsSetLives(lives) {
-            document.querySelector('#game_arkanoid .lives').textContent = lives;
-        }
-        function wasmGameArkanoidJsSetScore(score) {
-            document.querySelector('#game_arkanoid .score').textContent = score;
-        }
     </script>
 </body>
 
